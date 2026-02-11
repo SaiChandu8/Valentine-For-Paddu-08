@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For Paddu ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="https://fonts.cdnfonts.com/css/forte" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Forte', cursive;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+/* Card */
+.card {
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(12px);
+  padding: 40px 30px;
+  border-radius: 24px;
+  max-width: 520px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  z-index: 2;
+}
+
+/* Wiggle text */
+.wiggle span {
+  display: inline-block;
+  animation: wiggle 1s infinite alternate;
+}
+@keyframes wiggle {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
+}
+
+.buttons {
+  margin-top: 25px;
+  display: flex;
+  gap: 90px;
+  justify-content: center;
+}
+
+button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1em;
+  cursor: pointer;
+  font-family: 'Forte', cursive;
+}
+
+.yes { background: #ff3b6b; color: white; }
+.no { background: white; color: #ff3b6b; }
+
+.tease {
+  position: absolute;
+  font-size: 1.2em;
+  animation: wiggle 1s infinite alternate;
+}
+
+/* Heart Scene */
+.heart-container {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #ffb3c6, #ff5f8f);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.heart-glow {
+  position: relative;
+  filter: drop-shadow(0 0 20px rgba(255,0,0,0.8));
+}
+
+.heart {
+  font-size: 280px;
+  color: red;
+  animation: beat 1s infinite;
+  -webkit-text-stroke: 2px black;
+}
+
+@keyframes beat {
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+}
+
+.heart-text {
+  position: absolute;
+  width: 100%;
+  top: 42%;
+  left: 0;
+  text-align: center;
+  font-size: 1.1em;
+}
+
+.love-big {
+  margin-top: 20px;
+  font-size: 1.7em;
+}
+
+.replay {
+  margin-top: 25px;
+  padding: 10px 24px;
+  background: white;
+  color: #ff3b6b;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+/* Floating Effects */
+.float-up {
+  position: absolute;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+}
+.party-down, .snow {
+  position: absolute;
+  pointer-events: none;
+  animation: fallDown linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity:1; }
+  to { transform: translateY(-120vh); opacity:0; }
+}
+
+@keyframes fallDown {
+  from { transform: translateY(0); opacity:1; }
+  to { transform: translateY(120vh); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/18/audio_7b1d8f70f2.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="page1" onclick="playMusic()">
+  <h1>Hi Paddu 💖 There’s something about you that makes my heart feel calm and excited at the same time</h1>
+
+  <div class="wiggle" id="pickup">
+    “Paddu, your smile is my favorite place to get lost.<br>
+    Your dimples steal my breath, your lips hold my peace,<br>
+    and your hair feels like home.”
+  </div>
+
+  <h2>Will you be My Valentine 💓</h2>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClicked()">Yes 😍</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<script>
+const bgm = document.getElementById("bgm");
+function playMusic(){ bgm.play().catch(()=>{}); }
+
+const teaseTexts = [
+  "Can't touch this 😜","Don't make me sad 😢","Try again 😉","Be Quick ⚡",
+  "That's too late ⏰","Keep trying 😎","Make a right choice 💡","You don't have any option 😏"
+];
+
+let teaseIndex = 0;
+let teaseEl = null;
+const noBtn = document.getElementById("noBtn");
+
+function showTease() {
+  if (teaseEl) teaseEl.remove();
+  teaseEl = document.createElement("div");
+  teaseEl.className = "tease";
+  teaseEl.innerText = teaseTexts[teaseIndex];
+  teaseIndex = (teaseIndex + 1) % teaseTexts.length;
+  teaseEl.style.left = Math.random() * (window.innerWidth - 200) + "px";
+  teaseEl.style.top = Math.random() * (window.innerHeight - 100) + "px";
+  document.body.appendChild(teaseEl);
+  teaseEl.addEventListener("mouseenter", showTease);
+}
+
+noBtn.addEventListener("mouseenter", () => {
+  noBtn.style.display = "none";
+  showTease();
+});
+
+function yesClicked() {
+  document.body.innerHTML = `
+  <div class="heart-container">
+    <div class="heart-glow">
+      <div class="heart">❤️</div>
+      <div class="heart-text">
+        You just made my heart the happiest place on earth, Paddu 💕
+      </div>
+    </div>
+    <div class="love-big">Love You Paddu 😘</div>
+    <div class="replay" onclick="location.reload()">Replay 🔁</div>
+  </div>`;
+
+  // Hearts, balloons, sparkles up
+  setInterval(()=>{
+    const el=document.createElement("div");
+    el.className="float-up";
+    const items=["💖","🎈","✨","💓"];
+    el.innerText=items[Math.floor(Math.random()*items.length)];
+    el.style.left=Math.random()*window.innerWidth+"px";
+    el.style.bottom="0px";
+    el.style.fontSize=(14+Math.random()*20)+"px";
+    el.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),6000);
+  },250);
+
+  // Party pops fall down
+  setInterval(()=>{
+    const p=document.createElement("div");
+    p.className="party-down";
+    const pops=["🎉","🎊","🥳"];
+    p.innerText=pops[Math.floor(Math.random()*pops.length)];
+    p.style.left=Math.random()*window.innerWidth+"px";
+    p.style.top="0px";
+    p.style.fontSize=(16+Math.random()*20)+"px";
+    p.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),6000);
+  },350);
+
+  // Snow fall
+  setInterval(()=>{
+    const s=document.createElement("div");
+    s.className="snow";
+    s.innerText="❄️";
+    s.style.left=Math.random()*window.innerWidth+"px";
+    s.style.top="0px";
+    s.style.fontSize=(10+Math.random()*18)+"px";
+    s.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),8000);
+  },400);
+}
+</script>
+</body>
+</html>
